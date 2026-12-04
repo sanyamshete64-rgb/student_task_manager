@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Student Task Report</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Marks</th>
+            <th>Maximum Marks</th>
+            <th>Task Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in task_record %}
+        <tr>
+            <td>{{ task.student_task_id }}</td>
+            <td>{{ task.first_name }} {{ task.last_name }}</td>
+            <td>{{ task.task_name }}</td>
+            <td>{{ task.submission_status }}</td>
+            <td>{{ task.marks_obtained }}</td>
+            <td>{{ task.maximum_marks }}</td>
+            <td>{{ task.task_description }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
